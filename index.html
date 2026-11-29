@@ -176,7 +176,10 @@ body.mode-result #fg,body.mode-how #fg{display:none}
 #bAgain{flex:1.6;background:var(--red);color:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 #7a1e18;font-size:19px;letter-spacing:.06em}
 .ghost{background:rgba(20,24,40,.82);color:var(--cream);border:1px solid rgba(247,238,220,.45)}
 #bX{background:#000;color:#fff}
-#bX svg{width:16px;height:16px;fill:currentColor}
+.homeBtn{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:60;width:44px;height:44px;padding:0;border:1px solid rgba(247,238,220,.35);border-radius:4px;background:rgba(10,14,30,.7);color:var(--cream);display:flex;align-items:center;justify-content:center}
+.homeBtn svg{width:24px;height:24px;fill:currentColor}
+#bX svg{width:22px;height:22px}
+.rRow #bX{flex:none;aspect-ratio:1;padding:0}
 
 @media (max-height:700px){
   .inst{padding:10px 12px 6px}.inst ol{font-size:12.5px;gap:4px}.inst h2{font-size:17px;margin-bottom:4px}
@@ -248,6 +251,7 @@ body.mode-result #fg,body.mode-how #fg{display:none}
 </main>
 
 <main id="vResult" class="view" hidden>
+  <button id="bTitle" class="homeBtn" type="button" aria-label="タイトルへ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
   <div class="rec">
     <div class="memo" id="memo"><p id="mText"></p><small id="mSign"></small></div>
     <div class="lcd">
@@ -259,8 +263,7 @@ body.mode-result #fg,body.mode-how #fg{display:none}
     </div>
   </div>
   <div class="rBtns" id="rBtns">
-    <div class="rRow"><button id="bAgain" type="button" data-t="again"></button><button class="ghost" id="bTitle" type="button" data-t="toTitle"></button></div>
-    <div class="rRow"><button class="ghost" id="bSave" type="button" data-t="save"></button><button id="bX" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span data-t="xPost"></span></button></div>
+    <div class="rRow"><button id="bAgain" type="button" data-t="again"></button><button id="bX" type="button" aria-label="Xでポスト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z" fill="#fff"/></svg></button></div>
   </div>
 </main>
 
@@ -290,9 +293,9 @@ body.mode-result #fg,body.mode-how #fg{display:none}
 </script>
 <script src="tm.js?v=3" data-game="midnight-gamer"></script>
 <script src="sfx.js?v=3"></script>
-<script src="data.js?v=2"></script>
-<script src="art.js?v=2"></script>
-<script type="module" src="game.js?v=2"></script>
+<script src="data.js?v=4"></script>
+<script src="art.js?v=4"></script>
+<script type="module" src="game.js?v=4"></script>
 <script src="support.js?v=8" data-ja="あったかい牛乳" data-en="warm milk"></script>
 </body>
 </html>

@@ -256,9 +256,9 @@ await t('結果画像が描ける（1080x1350・LCD の色と部屋の絵があ�
   const r = await p.evaluate(() => { const c = MG.resultCanvas(), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let lcd = 0, top = 0; for (let i = 0; i < d.length; i += 40) { if (Math.abs(d[i] - 169) < 6 && Math.abs(d[i + 1] - 199) < 6 && Math.abs(d[i + 2] - 154) < 6) lcd++ } const t = c.getContext('2d').getImageData(0, 0, 1080, 500).data; let s = 0, s2 = 0, n = 0; for (let i = 0; i < t.length; i += 40) { const v = t[i] * .3 + t[i + 1] * .59 + t[i + 2] * .11; s += v; s2 += v * v; n++ } return { w: c.width, h: c.height, lcd, varTop: Math.round(s2 / n - (s / n) ** 2) } })
   expect(r.w === 1080 && r.h === 1350 && r.lcd > 3000 && r.varTop > 100, r); return r
 })
-await t('画像を保存を押すとダウンロード（またはシェア）', async () => {
-  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }).catch(() => null), p.click('#bSave')])
-  expect(dl && /midnight-gamer\.png/.test(dl.suggestedFilename()), dl && dl.suggestedFilename())
+await t('結果は家ボタンでタイトルへ戻れる（保存ボタンは無い）', async () => {
+  const r = await p.evaluate(() => { const b = document.getElementById('bTitle').getBoundingClientRect(); return { save: !!document.getElementById('bSave'), w: b.width, h: b.height, aria: document.getElementById('bTitle').getAttribute('aria-label') } })
+  expect(!r.save && r.w >= 40 && r.h >= 40 && r.aria === 'タイトルへ', r)
 })
 await t('計測: 開始で TM.start、結果で TM.end（朝まで隠し通したか）、シェアで TM.share', async () => {
   await p.click('#bX')
