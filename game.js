@@ -20,6 +20,7 @@ function applyLang() {
   document.documentElement.lang = LANG
   for (const el of document.querySelectorAll('[data-t]')) { const v = T()[el.dataset.t]; if (typeof v === 'string') el.textContent = v }
   for (const el of document.querySelectorAll('[data-h]')) el.innerHTML = T()[el.dataset.h]
+  $('bHow').setAttribute('aria-label', T().how)
   $('langTxt').textContent = LANG === 'ja' ? 'EN' : 'JP'
   document.title = T().title + ' | MIDNIGHT GAMER'
   $('bTitle').setAttribute('aria-label', T().homeA); $('bX').setAttribute('aria-label', T().xPost)

@@ -117,6 +117,19 @@ body.mode-result #fg,body.mode-how #fg{display:none}
 .pill{min-height:52px;border-radius:30px;background:#2e2a33;border:3px solid var(--ink);box-shadow:0 5px 0 #0c0b10;color:var(--cream);font-family:var(--dot);font-size:20px;padding:0 22px;transform:rotate(-8deg)}
 .pill.go{background:#3a3440;min-width:150px;font-size:22px}
 .pill:active{transform:rotate(-8deg) translateY(4px);box-shadow:0 1px 0 #0c0b10}
+.pill.qb{min-width:52px;width:52px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.pill.qb svg{width:26px;height:26px}
+#vTitle #tmStartAd{position:absolute!important;left:50%;transform:translateX(-50%)!important;margin:0!important;top:calc(var(--conTop) + var(--conW) / 2.05 + 14px + 52px + 46px)}
+@media (max-height:720px) and (orientation:portrait){
+  html:has(#vTitle:not([hidden])){--conTop:calc(max(56px,env(safe-area-inset-top) + 50px) + 92px);--conW:min(72vw,300px)}
+  #vTitle .logoT{margin-top:0}
+  #vTitle .logoT .l1{font-size:min(8.6vw,36px)}
+  #vTitle .logoT .l2{font-size:min(5.6vw,22px);margin-top:3px}
+  #vTitle .logoT .subt{margin-top:3px;font-size:11px}
+  #vTitle .pills{top:calc(var(--conTop) + var(--conW) / 2.05 + 6px)}
+  #vTitle #tmStartAd{top:calc(var(--conTop) + var(--conW) / 2.05 + 6px + 48px + 42px)}
+  .pill{min-height:46px}.pill.qb{width:46px;min-width:46px}
+}
 
 /* 遊び方 */
 #vHow{justify-content:center;gap:12px;background:rgba(6,9,20,.86);pointer-events:auto}
@@ -227,7 +240,7 @@ body.mode-result #fg,body.mode-how #fg{display:none}
 
 <main id="vTitle" class="view">
   <h1 class="logoT"><span class="l1" data-t="title1"></span><br><span class="l2" data-t="title2"></span><span class="subt" data-t="sub"></span></h1>
-  <div class="pills"><button class="pill go" id="bStart" type="button" data-t="start"></button><button class="pill" id="bHow" type="button" data-t="how"></button></div>
+  <div class="pills"><button class="pill go" id="bStart" type="button" data-t="start"></button><button class="pill qb" id="bHow" type="button" aria-label="遊び方"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 9a3.4 3.4 0 1 1 5.2 2.9c-1.1.7-1.8 1.3-1.8 2.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg></button></div>
 </main>
 
 <main id="vHow" class="view" hidden>
@@ -295,7 +308,7 @@ body.mode-result #fg,body.mode-how #fg{display:none}
 <script src="sfx.js?v=3"></script>
 <script src="data.js?v=4"></script>
 <script src="art.js?v=4"></script>
-<script type="module" src="game.js?v=4"></script>
+<script type="module" src="game.js?v=5"></script>
 <script src="support.js?v=8" data-ja="あったかい牛乳" data-en="warm milk"></script>
 </body>
 </html>
