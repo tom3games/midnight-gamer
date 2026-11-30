@@ -1,6 +1,6 @@
 // 文言（日英）と遊びの数字。仕様の正本は ~/Desktop/claudecode/ideas/midnight-gamer.md
 window.MG_DATA = {
-  URL: 'https://tom3games.github.io/midnight-gamer/',
+  URL: 'https://tom3games.com/play/midnight-gamer/',
   DUR: 150,              // 一晩の長さ（秒）。時計は 2:00 から 5:30（1秒＝1.4分）
   START_MIN: 120, END_MIN: 330,
   HIT_EVERY: 0.2,        // A を押している間の攻撃の間隔（秒）

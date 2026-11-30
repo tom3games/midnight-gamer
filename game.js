@@ -23,7 +23,7 @@ function applyLang() {
   $('bHow').setAttribute('aria-label', T().how)
   $('langTxt').textContent = LANG === 'ja' ? 'EN' : 'JP'
   document.title = T().title + ' | MIDNIGHT GAMER'
-  $('bTitle').setAttribute('aria-label', T().homeA); $('bX').setAttribute('aria-label', T().xPost)
+  $('bX').setAttribute('aria-label', T().xPost)
 }
 
 // ---------- 乱数
@@ -909,7 +909,6 @@ $('bStart').onclick = () => { Snd.init(); Snd.play('click', { vol: 0.6 }); start
 $('bHow').onclick = () => { Snd.init(); S.mode = 'how'; show('vHow') }
 $('bHowBack').onclick = () => { S.mode = 'title'; show('vTitle') }
 $('bAgain').onclick = () => startGame()
-$('bTitle').onclick = () => toTitle()
 $('bX').onclick = () => { if (window.TM) TM.share('x'); window.open(xUrl(), '_blank', 'noopener') }
 $('bLang').onclick = () => { LANG = LANG === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('mg_lang', LANG) } catch (e) {} applyLang(); addSticky(); if (S.mode === 'result' && RES) { S.mode = 'end'; showResult(); revealAll() } }
 $('bMute').onclick = () => { muted = !muted; Snd.init(); Snd.setMute(muted); try { localStorage.setItem('mg_mute', muted ? '1' : '0') } catch (e) {} setMuteUI() }
