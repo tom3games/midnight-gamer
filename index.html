@@ -200,6 +200,15 @@ body.mode-result #fg,body.mode-how #fg{display:none}
   .rRow>button{min-height:44px}.memo{top:-54px}.memo p{font-size:15px}
 }
 #boot-err{position:fixed;inset:auto 8px 8px 8px;z-index:99;background:#fff;color:#b00;font:12px/1.4 monospace;white-space:pre-wrap;padding:10px;border-radius:8px}
+/* X のアプリの中など背の低い画面: 題字とゲーム機の絵を小さく上へ詰めて、スタート画面の広告の場所を空ける（遊ぶ画面の配置は変えない） */
+@media (max-height:600px) and (orientation:portrait){
+  html:has(#vTitle:not([hidden])){--conTop:calc(env(safe-area-inset-top) + 84px);--conW:min(60vw,240px)}
+  #vTitle{padding-top:calc(env(safe-area-inset-top) + 6px)}
+  #vTitle .logoT{font-size:16px;line-height:1.1}
+  #vTitle .logoT .l1{font-size:min(7.4vw,29px);line-height:1}
+  #vTitle .logoT .l2{font-size:min(4.4vw,17px);margin-top:0;padding:0 8px}
+  #vTitle .logoT .subt{display:none}
+}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
@@ -308,7 +317,7 @@ body.mode-result #fg,body.mode-how #fg{display:none}
 <script src="sfx.js?v=3"></script>
 <script src="data.js?v=4"></script>
 <script src="art.js?v=4"></script>
-<script type="module" src="game.js?v=6"></script>
+<script type="module" src="game.js?v=7"></script>
 <script src="support.js?v=8" data-ja="あったかい牛乳" data-en="warm milk"></script>
 </body>
 </html>
