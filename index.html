@@ -20,7 +20,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='36' rx='12' fill='%2397d3b4' stroke='%23222' stroke-width='3'/%3E%3Crect x='20' y='20' width='24' height='22' fill='%23233'/%3E%3Ccircle cx='51' cy='36' r='5' fill='%23d8443a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Klee+One:wght@600&family=Gothic+A1:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -29,6 +29,8 @@
   --dot:'DotGothic16','Hiragino Kaku Gothic ProN',monospace;--hand:'Klee One','Hiragino Maru Gothic ProN',serif;
   --conTop:calc(41svh + 8px);--conW:min(94vw,420px);--actH:clamp(64px,10.5svh,86px);
 }
+html:lang(ko){--dot:'DotGothic16','Gothic A1','Apple SD Gothic Neo','Malgun Gothic',monospace;--hand:'Klee One','Gothic A1','Apple SD Gothic Neo','Malgun Gothic',serif}
+:lang(ko) body{word-break:keep-all}
 html{background:var(--night);touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;color:var(--cream);font-family:var(--hand);-webkit-tap-highlight-color:transparent;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
 body{overflow:hidden;background:var(--night);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -54,6 +56,13 @@ button{font-family:inherit;color:inherit;font-size:inherit;-webkit-user-select:n
 
 #corner{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:60;display:flex;gap:8px}
 #corner button{height:40px;min-width:44px;padding:0 10px;border:1px solid rgba(247,238,220,.35);border-radius:4px;background:rgba(10,14,30,.7);color:var(--cream);font-family:var(--dot);font-size:14px;display:flex;align-items:center;justify-content:center}
+#corner #bLang::after{content:'';margin-left:5px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;opacity:.8}
+#langMenu{position:fixed;top:56px;right:8px;z-index:200;display:flex;flex-direction:column;min-width:132px;background:rgba(10,14,30,.96);border:1px solid rgba(247,238,220,.45);border-radius:4px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#langMenu[hidden]{display:none!important}
+#langMenu button{height:44px;padding:0 16px;text-align:left;font-size:15px;line-height:1;color:var(--cream);font-family:'Gothic A1','Hiragino Sans','Apple SD Gothic Neo',sans-serif;font-weight:700}
+#langMenu button+button{border-top:1px solid rgba(247,238,220,.18)}
+#langMenu button[aria-checked="true"]{background:rgba(247,238,220,.16)}
+#langMenu button[aria-checked="true"]::before{content:'';display:inline-block;width:6px;height:6px;margin:0 10px 2px -6px;border-radius:50%;background:currentColor}
 #corner svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 
 /* 手前: 布団にくるまった自分・手・ゲーム機 */
@@ -239,8 +248,10 @@ body.mode-result #fg,body.mode-how #fg{display:none}
   <div class="bs"><div class="lg">YOFUKA</div><div class="cells" id="cells"></div><p class="blink" data-t="loading">電池を入れています</p></div>
 </div>
 
+<div id="langMenu" role="menu" hidden><button type="button" role="menuitemradio" data-l="ja">日本語</button><button type="button" role="menuitemradio" data-l="en">English</button><button type="button" role="menuitemradio" data-l="ko">한국어</button></div>
+
 <div id="corner">
-  <button id="bLang" type="button" aria-label="Language"><span id="langTxt">EN</span></button>
+  <button id="bLang" type="button" aria-label="Language" aria-haspopup="true" aria-expanded="false">EN</button>
   <button id="bMute" type="button" aria-label="Sound">
     <svg id="icOn" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
     <svg id="icOff" viewBox="0 0 24 24" hidden><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -256,7 +267,7 @@ body.mode-result #fg,body.mode-how #fg{display:none}
   <div class="inst">
     <h2 data-t="howT"></h2>
     <ol><li data-h="h1"></li><li data-h="h2"></li><li data-h="h3"></li><li data-h="h4"></li><li data-h="h5"></li></ol>
-    <p class="credit">Art: original cut-paper illustrations for this game. Sounds: Kenney, rubberduck, Kerzoven, Joth, Wolfgang_ (CC0) / Wikimedia Commons (Public domain, CC0)。一覧は <a href="CREDITS.md" target="_blank" rel="noopener">CREDITS</a><br><a class="pv" href="privacy.html" target="_blank" rel="noopener">プライバシー / Privacy</a></p>
+    <p class="credit">Art: original cut-paper illustrations for this game. Sounds: Kenney, rubberduck, Kerzoven, Joth, Wolfgang_ (CC0) / Wikimedia Commons (Public domain, CC0)<span data-t="credList">。一覧は </span><a href="CREDITS.md" target="_blank" rel="noopener">CREDITS</a><br><a class="pv" href="privacy.html" target="_blank" rel="noopener" data-t="privacy">プライバシー / Privacy</a></p>
   </div>
   <button class="sub" id="bHowBack" type="button" data-t="back"></button>
 </main>
@@ -314,9 +325,9 @@ body.mode-result #fg,body.mode-how #fg{display:none}
 </script>
 <script src="tm.js?v=3" data-game="midnight-gamer"></script>
 <script src="sfx.js?v=3"></script>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script src="art.js?v=4"></script>
-<script type="module" src="game.js?v=8"></script>
-<script src="support.js?v=8" data-ja="あったかい牛乳" data-en="warm milk"></script>
+<script type="module" src="game.js?v=9"></script>
+<script src="support.js?v=9" data-ja="あったかい牛乳" data-en="warm milk" data-ko="따뜻한 우유"></script>
 </body>
 </html>

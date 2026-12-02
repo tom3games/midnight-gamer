@@ -13,15 +13,24 @@ const sm = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k
 const TOTAL = D.STAGES.reduce((a, b) => a + b, 0)
 
 // ---------- 言語
+// 言語: ?lang=ja|en|ko → 保存値 → 端末の言語（ja→ja、ko→ko、他は en）
+const LANGS = ['ja', 'en', 'ko'], LANG_LABEL = { ja: 'JA', en: 'EN', ko: '한국' }
+const LANG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2;flex:none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'
+const devLang = n => (n || 'ja').toLowerCase().startsWith('ja') ? 'ja' : (n || '').toLowerCase().startsWith('ko') ? 'ko' : 'en'
 let LANG = 'ja'
-try { LANG = localStorage.getItem('mg_lang') || ((navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en') } catch (e) { LANG = (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en' }
+try {
+  const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2), sv = localStorage.getItem('mg_lang')
+  LANG = LANGS.includes(q) ? q : LANGS.includes(sv) ? sv : devLang(navigator.language)
+} catch (e) { LANG = devLang(navigator.language) }
 const T = () => D.T[LANG]
 function applyLang() {
   document.documentElement.lang = LANG
   for (const el of document.querySelectorAll('[data-t]')) { const v = T()[el.dataset.t]; if (typeof v === 'string') el.textContent = v }
   for (const el of document.querySelectorAll('[data-h]')) el.innerHTML = T()[el.dataset.h]
   $('bHow').setAttribute('aria-label', T().how)
-  $('langTxt').textContent = LANG === 'ja' ? 'EN' : 'JP'
+  $('bLang').innerHTML = LANG_ICON + LANG_LABEL[LANG]
+  document.querySelectorAll('#langMenu [data-l]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.l === LANG)))
+  if (LANG === 'ko' && document.fonts) { document.fonts.load('16px "Gothic A1"', '가한').catch(() => {}); document.fonts.load('600 16px "Gothic A1"', '가한').catch(() => {}) }
   document.title = T().title + ' | MIDNIGHT GAMER'
   $('bX').setAttribute('aria-label', T().xPost)
 }
@@ -332,7 +341,7 @@ function refreshActs() {
 }
 function addSticky() {
   const s = $('stk'); s.innerHTML = ''
-  for (let i = 0; i < Math.min(S.strikes, D.STRIKES - 1); i++) { const n = document.createElement('i'); n.textContent = LANG === 'ja' ? (i ? '次は没収' : 'はよ寝') : (i ? 'Last one' : 'Sleep!'); s.appendChild(n) }
+  for (let i = 0; i < Math.min(S.strikes, D.STRIKES - 1); i++) { const n = document.createElement('i'); n.textContent = ({ ja: i ? '次は没収' : 'はよ寝', en: i ? 'Last one' : 'Sleep!', ko: i ? '다음은 압수' : '얼른 자' })[LANG]; s.appendChild(n) }
 }
 
 // ---------- 音（録音素材）
@@ -440,7 +449,7 @@ const dawnLight = new THREE.DirectionalLight(0xffb27a, 0); dawnLight.position.se
   mesh(new THREE.ConeGeometry(0.08, 0.1, 16, 1, true), std(0xe8e8e8, { side: THREE.DoubleSide }), 0.04, 0.33, 0, lamp)
   const poster = canvasTex(160, 220, (x, w, h) => {
     x.fillStyle = '#26361f'; x.fillRect(0, 0, w, h); x.fillStyle = '#a9c79a'; x.fillRect(8, 8, w - 16, h - 16)
-    x.fillStyle = '#26361f'; x.font = '20px DotGothic16, monospace'; x.textAlign = 'center'; x.fillText('YOFUKA', w / 2, 40); x.fillText('QUEST', w / 2, 64)
+    x.fillStyle = '#26361f'; x.font = '20px DotGothic16, "Gothic A1", "Apple SD Gothic Neo", monospace'; x.textAlign = 'center'; x.fillText('YOFUKA', w / 2, 40); x.fillText('QUEST', w / 2, 64)
     drawSprite(x, BOSS, 40, 90, 4, { 1: '#7d9c6e', 2: '#4f6b45', 3: '#26361f' })
   })
   mesh(new THREE.PlaneGeometry(0.42, 0.58), std(0xffffff, { map: poster, roughness: 0.9 }), 1.3, 1.6, WALLZ + 0.01).rotation.z = -0.04
@@ -560,11 +569,11 @@ function drawScreen(dt) {
   // 地面と背景のレンガ
   x.fillStyle = PAL[1]; for (let i = 0; i < 8; i++) x.fillRect(i * 20 + ((i % 2) * 6), 20, 14, 6)
   x.fillStyle = PAL[2]; x.fillRect(0, 96, 160, 2); x.fillStyle = PAL[1]; for (let i = 0; i < 16; i++) x.fillRect(i * 10 + ((scrT * 8) % 10), 102, 4, 2)
-  x.font = '12px DotGothic16, monospace'; x.textBaseline = 'top'; x.textAlign = 'left'
+  x.font = '12px DotGothic16, "Gothic A1", "Apple SD Gothic Neo", monospace'; x.textBaseline = 'top'; x.textAlign = 'left'
   if (S.mode === 'title' || S.mode === 'how') {
-    x.fillStyle = PAL[3]; x.textAlign = 'center'; x.font = '16px DotGothic16, monospace'; x.fillText('YOFUKA', 80, 26); x.fillText('QUEST', 80, 44)
+    x.fillStyle = PAL[3]; x.textAlign = 'center'; x.font = '16px DotGothic16, "Gothic A1", "Apple SD Gothic Neo", monospace'; x.fillText('YOFUKA', 80, 26); x.fillText('QUEST', 80, 44)
     drawSprite(x, HERO, 30, 70 + Math.round(Math.sin(scrT * 4)), 2); drawSprite(x, MON.slime, 102, 80 + Math.round(Math.abs(Math.sin(scrT * 3)) * -3), 2)
-    if (Math.floor(scrT * 2) % 2) { x.font = '10px DotGothic16, monospace'; x.fillText('PUSH START', 80, 106) }
+    if (Math.floor(scrT * 2) % 2) { x.font = '10px DotGothic16, "Gothic A1", "Apple SD Gothic Neo", monospace'; x.fillText('PUSH START', 80, 106) }
     return
   }
   const boss = S.stage === 7
@@ -577,8 +586,8 @@ function drawScreen(dt) {
   if (since < 0.12) { x.fillStyle = PAL[3]; x.fillRect(50 + lunge, 70, 3, 16); x.fillRect(53 + lunge, 72, 3, 12) }
   // 敵
   const clearing = S.realT - S.clearT < 0.7
-  if (clearing) { x.fillStyle = PAL[3]; x.textAlign = 'center'; x.font = '16px DotGothic16, monospace'; x.fillText(T().scrClear, 80, 40) }
-  else if (S.mode === 'end' && S.endReason === 'boss') { x.fillStyle = PAL[3]; x.textAlign = 'center'; x.font = '12px DotGothic16, monospace'; x.fillText(T().scrWin, 80, 40) }
+  if (clearing) { x.fillStyle = PAL[3]; x.textAlign = 'center'; x.font = '16px DotGothic16, "Gothic A1", "Apple SD Gothic Neo", monospace'; x.fillText(T().scrClear, 80, 40) }
+  else if (S.mode === 'end' && S.endReason === 'boss') { x.fillStyle = PAL[3]; x.textAlign = 'center'; x.font = '12px DotGothic16, "Gothic A1", "Apple SD Gothic Neo", monospace'; x.fillText(T().scrWin, 80, 40) }
   else {
     const flash = since < 0.08
     const pal = flash ? { 1: PAL[0], 2: PAL[1], 3: PAL[2] } : PAL
@@ -590,7 +599,7 @@ function drawScreen(dt) {
   if (bossBubble > 0) {
     bossBubble -= dt
     x.fillStyle = PAL[0]; x.fillRect(4, 22, 152, 18); x.strokeStyle = PAL[3]; x.lineWidth = 1; x.strokeRect(4.5, 22.5, 151, 17)
-    x.fillStyle = PAL[3]; x.font = '11px DotGothic16, monospace'; x.textAlign = 'center'; x.fillText(S.bossLine, 80, 25)
+    x.fillStyle = PAL[3]; x.font = '11px DotGothic16, "Gothic A1", "Apple SD Gothic Neo", monospace'; x.textAlign = 'center'; x.fillText(S.bossLine, 80, 25)
   }
 }
 
@@ -879,7 +888,7 @@ function showResult() {
 function revealAll() { revealTimers.forEach(clearTimeout); revealTimers = [];['r1', 'r2', 'r3', 'rRank', 'memo', 'rBtns'].forEach(id => $(id).classList.add('on')) }
 function resultCanvas() {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'), t = T()
-  const DOT = 'DotGothic16, monospace', HAND = '"Klee One", serif'
+  const DOT = 'DotGothic16, "Gothic A1", "Apple SD Gothic Neo", monospace', HAND = '"Klee One", "Gothic A1", "Apple SD Gothic Neo", serif'
   x.fillStyle = '#0b1430'; x.fillRect(0, 0, 1080, 1350)
   // 3D の絵（上4割）
   render(0)
@@ -910,7 +919,10 @@ $('bHow').onclick = () => { Snd.init(); S.mode = 'how'; show('vHow') }
 $('bHowBack').onclick = () => { S.mode = 'title'; show('vTitle') }
 $('bAgain').onclick = () => startGame()
 $('bX').onclick = () => { if (window.TM) TM.share('x'); window.open(xUrl(), '_blank', 'noopener') }
-$('bLang').onclick = () => { LANG = LANG === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('mg_lang', LANG) } catch (e) {} applyLang(); addSticky(); if (S.mode === 'result' && RES) { S.mode = 'end'; showResult(); revealAll() } }
+function langMenu(open) { const m = $('langMenu'), b = $('bLang'); m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (!open) return; const r = b.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth; let top = r.bottom + 6; if (top + mh > innerHeight - 4) top = Math.max(4, r.top - mh - 6); m.style.top = Math.round(top) + 'px'; if (r.right - mw < 4) { m.style.left = Math.round(Math.max(4, r.left)) + 'px'; m.style.right = 'auto' } else { m.style.right = Math.max(4, Math.round(innerWidth - r.right)) + 'px'; m.style.left = 'auto' } }
+$('bLang').addEventListener('click', e => { e.stopPropagation(); langMenu($('langMenu').hidden) })
+document.querySelectorAll('#langMenu [data-l]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); langMenu(false); LANG = b.dataset.l; try { localStorage.setItem('mg_lang', LANG) } catch (er) {} applyLang(); addSticky(); if (S.mode === 'result' && RES) { S.mode = 'end'; showResult(); revealAll() } }))
+{ const shut = e => { const m = $('langMenu'); if (m.hidden || e.target.closest('#langMenu,#bLang')) return; if (e.type === 'click') langMenu(false); e.preventDefault(); e.stopPropagation() }; for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) document.addEventListener(ev, shut, { capture: true, passive: false }) }
 $('bMute').onclick = () => { muted = !muted; Snd.init(); Snd.setMute(muted); try { localStorage.setItem('mg_mute', muted ? '1' : '0') } catch (e) {} setMuteUI() }
 const bA = $('bA')
 bA.addEventListener('pointerdown', e => { e.preventDefault(); try { bA.setPointerCapture(e.pointerId) } catch (er) {} pressA(true) })
@@ -964,7 +976,7 @@ window.__jsUp = true
   const finish = () => { if (done) return; done = true; set(1); setTimeout(() => { $('boot').classList.add('out'); setTimeout(() => { $('boot').hidden = true; window.__mgReady = true }, 380) }, 220) }
   const imgs = ['kid_play', 'kid_sleep', 'hand_l', 'hand_r', 'pillow', 'cat_leap'].map(n => new Promise(res => { const i = new Image(); i.onload = i.onerror = () => { got++; set(0.1 + 0.8 * got / (SPRITES.length + 6)); res() }; i.src = `img/${n}.webp` }))
   const texP = SPRITES.map(n => loadTex(n).then(() => { got++; set(0.1 + 0.8 * got / (SPRITES.length + 6)) }))
-  const fontP = document.fonts ? Promise.race([Promise.all([document.fonts.load('16px DotGothic16'), document.fonts.load('600 16px "Klee One"')]), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve()
+  const fontP = document.fonts ? Promise.race([Promise.all([document.fonts.load('16px DotGothic16'), document.fonts.load('600 16px "Klee One"')].concat(LANG === 'ko' ? [document.fonts.load('16px "Gothic A1"', '가한'), document.fonts.load('600 16px "Gothic A1"', '가한')] : [])), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve()
   Promise.all([...imgs, ...texP, fontP]).then(finish)
   setTimeout(finish, 12000)
 }
